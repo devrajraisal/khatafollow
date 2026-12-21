@@ -1,0 +1,91 @@
+modules:
+  jira:globalPage:
+    - key: khatafollow-board
+      resource: main
+      resolver:
+        function: resolver
+      title: KhataFollow
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel.svg
+  jira:issuePanel:
+    - key: khatafollow-panel
+      resource: panel
+      resolver:
+        function: resolver
+      title: Customer promises
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel.svg
+  rovo:action:
+    - key: get-overdue-promises
+      name: Get overdue customer promises
+      description: Returns customer payment promises ranked by follow-up urgency (overdue days, amount, open count) with a plain-words reason and a ready reminder message for each.
+      function: action-get-overdue
+      inputs:
+        properties:
+          limit:
+            type: integer
+            description: Maximum number of promises to return (default 10).
+    - key: add-customer-promise
+      name: Add a customer promise
+      description: Records a customer payment promise (customer name, amount, due date, optional note and Jira issue key).
+      function: action-add-promise
+      inputs:
+        properties:
+          customer:
+            type: string
+            description: Customer name.
+          amount:
+            type: number
+            description: Amount owed, in the team's currency units.
+          dueDate:
+            type: string
+            description: Due date in YYYY-MM-DD format.
+          note:
+            type: string
+            description: Optional note, e.g. what the payment is for.
+          issueKey:
+            type: string
+            description: Optional Jira issue key this promise belongs to.
+        required:
+          - customer
+          - amount
+          - dueDate
+    - key: mark-promise-paid
+      name: Mark a customer promise paid
+      description: Marks all open promises for a customer as paid.
+      function: action-mark-paid
+      inputs:
+        properties:
+          customer:
+            type: string
+            description: Customer name whose promises were paid.
+        required:
+          - customer
+  rovo:mcp:
+    - key: khatafollow-mcp
+      name: KhataFollow MCP
+      description: Lets agents check who owes the team money, record new customer promises, and mark promises paid, using the same ranked follow-up logic as the KhataFollow board.
+      actions:
+        - get-overdue-promises
+        - add-customer-promise
+        - mark-promise-paid
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: action-get-overdue
+      handler: actions.getOverdue
+    - key: action-add-promise
+      handler: actions.addPromise
+    - key: action-mark-paid
+      handler: actions.markPaid
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+  - key: panel
+    path: src/frontend/panel.jsx
+app:
+  id: ari:cloud:ecosystem::app/PLACEHOLDER-APP-ID
+  runtime:
+    name: nodejs24.x
+permissions:
+  scopes:
+    - storage:app
+    - read:jira-work

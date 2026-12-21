@@ -1,0 +1,21 @@
+{
+  "name": "khatafollow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KhataFollow — customer promise tracker for Jira business teams (Codegeist 2026)",
+  "scripts": {
+    "lint": "eslint src || true"
+  },
+  "dependencies": {
+    "@forge/api": "^6.0.0",
+    "@forge/kvs": "^2.1.5",
+    "@forge/react": "^11.0.0",
+    "@forge/resolver": "^1.6.0",
+    "react": "^18.3.1"
+  },
+  "devDependencies": {
+    "@forge/cli": "^16.2.0",
+    "@types/react": "^18.3.0",
+    "typescript": "^5.5.0"
+  }
+}
